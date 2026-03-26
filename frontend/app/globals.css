@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  /* Sidebar and surface elements */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Core UI semantic colors */
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Specific Design tokens from TradUp UI */
+  --color-tradup-bg: #11111A;
+  --color-tradup-card: #1C1C28;
+  --color-tradup-border: #2B2B3C;
+  --color-tradup-accent: #7C3AED; /* Purple */
+  --color-tradup-neon: #06B6D4; /* Cyan */
+  --color-tradup-green: #10B981;
+  --color-tradup-red: #EF4444;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Defaulting to dark theme values for this design as the primary */
+  --background: #11111A; /* Deep dark violet/black */
+  --foreground: #FFFFFF; /* White */
+  --card: #1C1C28; /* Slightly lighter deep violet for cards */
+  --card-foreground: #FFFFFF;
+  --popover: #1C1C28;
+  --popover-foreground: #FFFFFF;
+  
+  --primary: #8B5CF6; /* Vibrant Purple */
+  --primary-foreground: #FFFFFF;
+  --secondary: #2B2B3C; /* Muted card-on-card */
+  --secondary-foreground: #FFFFFF;
+  --muted: #2B2B3C;
+  --muted-foreground: #A1A1AA; /* Slate 400 */
+  --accent: #3F3F5A; /* Hover states */
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444; /* Standard Red */
+  
+  --border: #2B2B3C;
+  --input: #2B2B3C;
+  --ring: #8B5CF6;
+  
+  /* Chart Colors matching design lines */
+  --chart-1: #8B5CF6; /* Purple line */
+  --chart-2: #3B82F6; /* Blue line */
+  --chart-3: #10B981;
+  --chart-4: #F59E0B;
+  --chart-5: #EF4444;
+  
+  --radius: 1rem; /* Softer, larger radiuses like the design */
+  
+  /* Sidebar matching card */
+  --sidebar: #11111A;
+  --sidebar-foreground: #A1A1AA;
+  --sidebar-primary: #8B5CF6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1C1C28;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #2B2B3C;
+  --sidebar-ring: #8B5CF6;
+}
+
+/* We force dark mode on everything by default for this design */
+.dark {
+  --background: #11111A;
+  --foreground: #FFFFFF;
+  --card: #1C1C28;
+  --card-foreground: #FFFFFF;
+  --popover: #1C1C28;
+  --popover-foreground: #FFFFFF;
+  --primary: #8B5CF6;
+  --primary-foreground: #FFFFFF;
+  --secondary: #2B2B3C;
+  --secondary-foreground: #FFFFFF;
+  --muted: #2B2B3C;
+  --muted-foreground: #A1A1AA;
+  --accent: #3F3F5A;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --border: #2B2B3C;
+  --input: #2B2B3C;
+  --ring: #8B5CF6;
+  --chart-1: #8B5CF6;
+  --chart-2: #3B82F6;
+  --chart-3: #10B981;
+  --chart-4: #F59E0B;
+  --chart-5: #EF4444;
+  --sidebar: #11111A;
+  --sidebar-foreground: #A1A1AA;
+  --sidebar-primary: #8B5CF6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1C1C28;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #2B2B3C;
+  --sidebar-ring: #8B5CF6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans bg-background text-foreground;
+  }
+}
+
+@plugin "tailwind-scrollbar";
+
+@layer utilities {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #2B2B3C transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #2B2B3C;
+    border-radius: 20px;
+  }
+}
